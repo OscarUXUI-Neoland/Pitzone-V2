@@ -1,0 +1,10 @@
+{
+  "description": "Provides a visually faithful and user-friendly home interface that adheres strictly to design guidelines for consistent and intuitive user experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
