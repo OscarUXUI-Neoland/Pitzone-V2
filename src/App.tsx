@@ -308,23 +308,19 @@ function Detail({ navigate }: { navigate: (screen: Screen, index: number) => voi
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>("login");
+  const [screen, setScreen] = useState<Screen>("home");
   const [session, setSession] = useState<Session | null>(null);
-  const [authReady, setAuthReady] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
-      setAuthReady(true);
-      if (data.session) setScreen("home");
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession);
-      setAuthReady(true);
-      if (!nextSession) setScreen("login");
+      if (event === "SIGNED_OUT") setScreen("login");
     });
 
     return () => subscription.unsubscribe();
@@ -335,17 +331,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (!authReady) {
-    return <div className="auth-loading" aria-label="Cargando" />;
-  }
-  if (!session && screen !== "login") {
-    return (
-      <AuthScreen
-        session={null}
-        onAuthenticated={() => navigate("home", 0)}
-      />
-    );
-  }
   if (screen === "activities") return <Activities navigate={navigate} />;
   if (screen === "detail") return <Detail navigate={navigate} />;
   if (screen === "login") {

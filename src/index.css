@@ -110,7 +110,7 @@ img { display: block; }
 .info-icon img { width: 24px; height: 24px; filter: invert(71%) sepia(91%) saturate(2041%) hue-rotate(341deg); }
 .horizontal-cards { margin-inline: -18px; padding: 0 18px 4px; gap: 18px; }
 .category-card { flex: 0 0 90px; text-align: center; }
-.category-card img { width: 100%; height: 78px; object-fit: contain; }
+.category-card img { width: 78px; height: 78px; margin-inline: auto; object-fit: contain; object-position: center; }
 .category-card span { display: block; padding: 6px 4px 9px; font-size: 12px; }
 .equipment-grid { margin-top: 12px; }
 .equipment-card img { width: 100%; aspect-ratio: 1.45; object-fit: cover; }
