@@ -134,9 +134,20 @@ function Home({ navigate }: { navigate: (screen: Screen, index: number) => void 
             </button>
           </section>
 
-          <section>
+          <section className="categories-section">
             <h2 className="section-title">Categorías</h2>
-            <div className="horizontal-cards">
+            <div
+              className="horizontal-cards"
+              style={{
+                width: "calc(100% + 18px)",
+                marginLeft: 0,
+                marginRight: "-18px",
+                paddingLeft: 0,
+                paddingRight: "18px",
+                overflowX: "auto",
+                overflowY: "hidden",
+              }}
+            >
               {categoryNames.map((name, index) => (
                 <button className="category-card" key={name}>
                   <img src={`${A}/${homeImages.categories[index]}`} alt="" />
